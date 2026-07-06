@@ -1350,3 +1350,37 @@ function copyPromoCode(code, element) {
         showToast('Failed to copy promo code.', 'danger');
     });
 }
+
+// Expose functions globally for inline HTML event handlers and inline scripts
+window.createCarSVG = createCarSVG;
+window.toggleBackToTopButton = toggleBackToTopButton;
+window.highlightActiveSection = highlightActiveSection;
+window.revealOnScroll = revealOnScroll;
+window.showToast = showToast;
+window.toggleFavorite = toggleFavorite;
+window.isFavorite = isFavorite;
+window.toggleCompare = toggleCompare;
+window.updateCompareDrawer = updateCompareDrawer;
+window.removeCompareSlot = removeCompareSlot;
+window.openCompareModal = openCompareModal;
+window.closeCompareModal = closeCompareModal;
+window.openCarDetailsModal = openCarDetailsModal;
+window.closeDetailsModal = closeDetailsModal;
+window.switchDetailsImage = switchDetailsImage;
+window.zoomDetailsImage = zoomDetailsImage;
+window.closeFullscreenPreview = closeFullscreenPreview;
+window.bookCarRedirect = bookCarRedirect;
+window.initBookingForm = initBookingForm;
+window.calculateBookingPrice = calculateBookingPrice;
+window.handleBookingSubmit = handleBookingSubmit;
+window.closeConfirmModal = closeConfirmModal;
+window.initCatalogFilters = initCatalogFilters;
+window.renderCatalog = renderCatalog;
+window.initFeaturedCars = initFeaturedCars;
+window.moveReviewSlide = moveReviewSlide;
+window.initFAQAccordions = initFAQAccordions;
+window.handleHomeSearchSubmit = handleHomeSearchSubmit;
+window.checkHomeSearchRedirects = checkHomeSearchRedirects;
+window.handleContactSubmit = handleContactSubmit;
+window.copyPromoCode = copyPromoCode;
+
