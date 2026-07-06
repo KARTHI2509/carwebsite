@@ -1,0 +1,13 @@
+{
+  "name": "car-rental-website",
+  "version": "1.0.0",
+  "description": "RentVeloce - Premium Car Rental Website",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0"
+  }
+}

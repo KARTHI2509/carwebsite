@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Rental Cars | RentVeloce</title>
+    <meta name="description" content="Browse our luxury car fleet. Filter by price, category, fuel type, seating capacity, or search by model name. Easy compare utility.">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+    <!-- ==========================================
+         LOADING SCREEN
+         ========================================== -->
+    <div id="loader-wrapper">
+        <div class="loader">
+            <div class="loader-circle"></div>
+            <div class="loader-circle"></div>
+            <div class="loader-circle"></div>
+            <i class="fas fa-car-side loader-car-icon"></i>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         NAVIGATION BAR
+         ========================================== -->
+    <header>
+        <div class="nav-container">
+            <a href="../index.html" class="logo" id="header-logo">
+                <i class="fas fa-bolt logo-icon"></i> RentVeloce
+            </a>
+            
+            <nav class="nav-menu" id="navigation-menu">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="cars.html" class="nav-link active">Cars</a>
+                <a href="../index.html#services" class="nav-link">Services</a>
+                <a href="offers.html" class="nav-link">Offers</a>
+                <a href="../index.html#testimonials" class="nav-link">Testimonials</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="faq.html" class="nav-link">FAQ</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <!-- Theme Toggle -->
+                <button class="theme-toggle" aria-label="Toggle dark/light theme" id="theme-switch-btn">
+                    <i class="fas fa-moon"></i>
+                    <i class="fas fa-sun"></i>
+                </button>
+                <a href="booking.html" class="btn-nav btn-primary">Book Now</a>
+                
+                <!-- Mobile Hamburger Menu Button -->
+                <div class="hamburger" aria-label="Open mobile menu" id="mobile-menu-btn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         CARS CATALOG INTRO BANNER
+         ========================================== -->
+    <section class="hero" style="min-height: auto; padding: 10rem 2rem 4rem; background: linear-gradient(135deg, var(--bg-tertiary) 0%, var(--bg-primary) 100%)">
+        <div class="section-header reveal fade-in" style="margin-bottom: 0;">
+            <span class="section-badge">Full Catalogue</span>
+            <h1 style="font-size: 2.8rem; margin-bottom: 0.5rem">Explore Our Premier Fleet</h1>
+            <p>Filter vehicles dynamically, add to favorites, or compare models side-by-side to find the ideal car for your trip.</p>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         CATALOG SEARCH & FILTERS
+         ========================================== -->
+    <section class="section" style="padding-top: 2rem;">
+        <div class="catalog-layout">
+            
+            <!-- SIDEBAR FILTERS PANEL -->
+            <aside class="filters-sidebar reveal fade-in">
+                <div class="filter-group">
+                    <div class="filter-group-title">Search Vehicle</div>
+                    <div class="search-input-wrapper" style="margin-top: 0.5rem;">
+                        <i class="fas fa-search" style="left: 0.8rem;"></i>
+                        <input type="text" id="catalog-search-bar" placeholder="e.g. Tesla, Mustang..." style="padding: 0.6rem 0.8rem 0.6rem 2.2rem; font-size: 0.9rem;">
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <div class="filter-group-title">Categories</div>
+                    <div class="filter-options">
+                        <label class="control">
+                            <input type="checkbox" class="category-check" value="SUV">
+                            <span class="control-indicator"></span> SUV
+                        </label>
+                        <label class="control">
+                            <input type="checkbox" class="category-check" value="Sedan">
+                            <span class="control-indicator"></span> Sedan
+                        </label>
+                        <label class="control">
+                            <input type="checkbox" class="category-check" value="Hatchback">
+                            <span class="control-indicator"></span> Hatchback
+                        </label>
+                        <label class="control">
+                            <input type="checkbox" class="category-check" value="Luxury">
+                            <span class="control-indicator"></span> Luxury
+                        </label>
+                        <label class="control">
+                            <input type="checkbox" class="category-check" value="Sports">
+                            <span class="control-indicator"></span> Sports Car
+                        </label>
+                        <label class="control">
+                            <input type="checkbox" class="category-check" value="Electric">
+                            <span class="control-indicator"></span> Electric EV
+                        </label>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <div class="filter-group-title">Brand</div>
+                    <select id="filter-brand" style="width:100%; padding:0.6rem; border-radius:var(--radius-md); border:1px solid var(--border-color); background:var(--bg-tertiary); font-weight:600;">
+                        <option value="">All Brands</option>
+                        <option value="Tesla">Tesla</option>
+                        <option value="Ford">Ford</option>
+                        <option value="Jeep">Jeep</option>
+                        <option value="BMW">BMW</option>
+                        <option value="Audi">Audi</option>
+                        <option value="Volkswagen">Volkswagen</option>
+                        <option value="Porsche">Porsche</option>
+                        <option value="Hyundai">Hyundai</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <div class="filter-group-title">
+                        <span>Max Price / Day</span>
+                        <span id="filter-price-label" style="color:var(--primary); font-weight:700;">$300</span>
+                    </div>
+                    <input type="range" id="filter-price-range" min="40" max="300" step="10" value="300" class="price-range-slider">
+                    <div class="price-range-values">
+                        <span>$40</span>
+                        <span>$300</span>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <div class="filter-group-title">Fuel Type</div>
+                    <select id="filter-fuel" style="width:100%; padding:0.6rem; border-radius:var(--radius-md); border:1px solid var(--border-color); background:var(--bg-tertiary); font-weight:600;">
+                        <option value="">Any Fuel</option>
+                        <option value="Petrol">Petrol</option>
+                        <option value="Diesel">Diesel</option>
+                        <option value="Electric">Electric</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <div class="filter-group-title">Seating Capacity</div>
+                    <select id="filter-seats" style="width:100%; padding:0.6rem; border-radius:var(--radius-md); border:1px solid var(--border-color); background:var(--bg-tertiary); font-weight:600;">
+                        <option value="">Any Capacity</option>
+                        <option value="2">2 Seats</option>
+                        <option value="5+">5+ Seats</option>
+                        <option value="7">7 Seats</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <div class="filter-group-title">Rating</div>
+                    <select id="filter-rating" style="width:100%; padding:0.6rem; border-radius:var(--radius-md); border:1px solid var(--border-color); background:var(--bg-tertiary); font-weight:600;">
+                        <option value="0">Show All Ratings</option>
+                        <option value="4.5">⭐ 4.5 & Above</option>
+                        <option value="4.8">⭐ 4.8 & Above</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <div class="filter-group-title">Availability Status</div>
+                    <div class="filter-options">
+                        <label class="control">
+                            <input type="radio" name="filter-avail" value="all" checked>
+                            <span class="control-indicator" style="border-radius:50%"></span> Show All Cars
+                        </label>
+                        <label class="control">
+                            <input type="radio" name="filter-avail" value="available">
+                            <span class="control-indicator" style="border-radius:50%"></span> Available Now
+                        </label>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- MAIN LISTINGS AREA -->
+            <main class="catalog-list-wrapper">
+                <div class="catalog-header reveal fade-in">
+                    <div class="catalog-results-count" id="catalog-results-count-label">0 cars found</div>
+                    <div class="catalog-sorting">
+                        <label for="catalog-sort-select" style="font-size: 0.9rem; font-weight: 700; color: var(--text-muted);">Sort By:</label>
+                        <select id="catalog-sort-select" onchange="renderCatalog()">
+                            <option value="recommended">Recommended</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="rating">Top Rated</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Catalog Grid -->
+                <div class="cars-grid" id="catalog-cars-grid">
+                    <!-- Dynamic rendering from script.js -->
+                </div>
+            </main>
+
+        </div>
+    </section>
+
+    <!-- ==========================================
+         FOOTER
+         ========================================== -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col footer-about">
+                <a href="../index.html" class="logo" style="margin-bottom: 1.5rem">
+                    <i class="fas fa-bolt logo-icon"></i> RentVeloce
+                </a>
+                <p>Delivering premium performance car rentals with full transparency, robust safety features, and a seamless digital booking process.</p>
+                <div class="contact-social-links">
+                    <a href="#" class="social-icon-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon-btn" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-icon-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="cars.html">Browse Fleet</a></li>
+                    <li><a href="offers.html">Special Offers</a></li>
+                    <li><a href="about.html">About Company</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Services</h3>
+                <ul class="footer-links">
+                    <li><a href="../index.html#services">Corporate Account</a></li>
+                    <li><a href="../index.html#services">Airport Transfers</a></li>
+                    <li><a href="../index.html#services">Luxury Chauffeur</a></li>
+                    <li><a href="faq.html">FAQ Support</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Contact HQ</h3>
+                <ul class="footer-contact-list">
+                    <li><i class="fas fa-map-marker-alt"></i> 100 Collins St, Melbourne VIC 3000</li>
+                    <li><i class="fas fa-phone-alt"></i> +61 3 9555 0199</li>
+                    <li><i class="fas fa-envelope"></i> booking@rentveloce.com</li>
+                    <li><i class="fas fa-clock"></i> Hours: 8:00 AM - 10:00 PM</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 RentVeloce Rental Car Inc. All Rights Reserved.</p>
+            <p>Developed with premium styling & precision execution.</p>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         COMPARE DRAWER (SLIDE-UP)
+         ========================================== -->
+    <div id="compare-drawer">
+        <div class="compare-drawer-container">
+            <div style="font-family: var(--font-heading); font-weight:700;">
+                <h4>Compare Selected Vehicles</h4>
+                <p style="font-size: 0.8rem; color:var(--text-muted);">Select up to 3 cars to see differences</p>
+            </div>
+            
+            <div class="compare-slots">
+                <div class="compare-slot" id="compare-slot-0"><div>Slot 1 Empty</div></div>
+                <div class="compare-slot" id="compare-slot-1"><div>Slot 2 Empty</div></div>
+                <div class="compare-slot" id="compare-slot-2"><div>Slot 3 Empty</div></div>
+            </div>
+
+            <div class="compare-actions-bar">
+                <button class="btn-nav btn-accent" onclick="openCompareModal()">Compare Specifications</button>
+                <button class="btn-nav btn-outline" onclick="window.compareList=[]; updateCompareDrawer(); renderCatalog();">Clear</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         COMPARE DATA TABLE MODAL
+         ========================================== -->
+    <div class="modal-overlay" id="compare-modal">
+        <div class="modal-content-wrapper" style="max-width: 800px;">
+            <span class="modal-close-btn" onclick="closeCompareModal()">&times;</span>
+            <div class="modal-body">
+                <div style="text-align: center; margin-bottom: 2rem;">
+                    <i class="fas fa-balance-scale" style="font-size: 3rem; color:var(--primary); margin-bottom:0.5rem"></i>
+                    <h2>Vehicle Specifications Comparison</h2>
+                    <p style="color:var(--text-muted)">Detailed side-by-side comparison of technical metrics and options.</p>
+                </div>
+                <table class="compare-table">
+                    <tbody id="compare-table-body">
+                        <!-- Loaded dynamically -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         CAR DETAILS SPECIFICATIONS MODAL
+         ========================================== -->
+    <div class="modal-overlay" id="details-modal">
+        <div class="modal-content-wrapper">
+            <span class="modal-close-btn" onclick="closeDetailsModal()">&times;</span>
+            <div class="modal-body" id="details-modal-content">
+                <!-- Loaded Dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         IMAGE GALLERY ZOOM PREVIEW
+         ========================================== -->
+    <div id="fullscreen-preview">
+        <span class="fullscreen-close" onclick="closeFullscreenPreview()">&times;</span>
+        <img id="fullscreen-img" src="" alt="Zoom preview">
+    </div>
+
+    <!-- ==========================================
+         BACK TO TOP BUTTON
+         ========================================== -->
+    <button id="back-to-top" aria-label="Scroll back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript Execution -->
+    <script src="../script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initCatalogFilters();
+            
+            // Check if redirect filter exists from quick home search
+            const brandRedirect = localStorage.getItem('home-search-brand-draft');
+            const typeRedirect = localStorage.getItem('home-search-type-draft');
+            if (brandRedirect || typeRedirect) {
+                checkHomeSearchRedirects();
+                renderCatalog();
+            }
+        });
+    </script>
+</body>
+</html>

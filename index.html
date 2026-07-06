@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RentVeloce | Premium Car Rental Services</title>
+    <meta name="description" content="Rent luxury, electric, SUVs, and sports cars at affordable daily rates. Fast bookings, 24/7 road assistance, and zero cancellation fees.">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ==========================================
+         LOADING SCREEN
+         ========================================== -->
+    <div id="loader-wrapper">
+        <div class="loader">
+            <div class="loader-circle"></div>
+            <div class="loader-circle"></div>
+            <div class="loader-circle"></div>
+            <i class="fas fa-car-side loader-car-icon"></i>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         NAVIGATION BAR
+         ========================================== -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo" id="header-logo">
+                <i class="fas fa-bolt logo-icon"></i> RentVeloce
+            </a>
+            
+            <nav class="nav-menu" id="navigation-menu">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="pages/cars.html" class="nav-link">Cars</a>
+                <a href="#services" class="nav-link">Services</a>
+                <a href="pages/offers.html" class="nav-link">Offers</a>
+                <a href="#testimonials" class="nav-link">Testimonials</a>
+                <a href="pages/about.html" class="nav-link">About</a>
+                <a href="pages/faq.html" class="nav-link">FAQ</a>
+                <a href="pages/contact.html" class="nav-link">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <!-- Theme Toggle -->
+                <button class="theme-toggle" aria-label="Toggle dark/light theme" id="theme-switch-btn">
+                    <i class="fas fa-moon"></i>
+                    <i class="fas fa-sun"></i>
+                </button>
+                <a href="pages/booking.html" class="btn-nav btn-primary">Book Now</a>
+                
+                <!-- Mobile Hamburger Menu Button -->
+                <div class="hamburger" aria-label="Open mobile menu" id="mobile-menu-btn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         HERO SECTION
+         ========================================== -->
+    <section class="hero" id="home">
+        <!-- Floating glassy gradient decorative shape -->
+        <div class="hero-bg-shape"></div>
+        <div class="hero-container">
+            <div class="hero-content reveal fade-in">
+                <div class="hero-badge">
+                    <i class="fas fa-crown"></i> Premium Car Rental Experience
+                </div>
+                <h1>Explore The World With <span>RentVeloce</span></h1>
+                <p>Unlock the journey of your dreams. Experience unmatched performance, reliability, and class with our selected fleet of sports, electric, luxury, and family cars.</p>
+                <div class="hero-btns">
+                    <a href="pages/cars.html" class="btn-nav btn-primary">Find Your Car</a>
+                    <a href="pages/booking.html" class="btn-nav btn-outline">Reservations</a>
+                </div>
+            </div>
+            
+            <div class="hero-image-wrapper reveal zoom-in">
+                <!-- Rendered dynamically styled premium vehicle outline -->
+                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 250' width='100%' height='100%'><defs><linearGradient id='heroCarGrad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' stop-color='%234f46e5'/><stop offset='100%25' stop-color='%23ea580c'/></linearGradient></defs><rect width='500' height='250' fill='none'/><g transform='translate(20, 10)'><ellipse cx='110' cy='180' rx='50' ry='15' fill='%230b0f19' opacity='0.7'/><ellipse cx='330' cy='180' rx='50' ry='15' fill='%230b0f19' opacity='0.7'/><path d='M 40 140 Q 60 90 100 80 Q 140 76 190 40 Q 270 -5 380 40 Q 430 45 450 80 L 470 120 Q 480 130 460 150 Q 430 160 410 160 L 70 160 Q 40 155 40 140 Z' fill='url(%23heroCarGrad)'/><path d='M 200 48 Q 260 10 370 48 L 400 48 L 380 80 L 190 80 Z' fill='%230b0f19' opacity='0.8'/><circle cx='110' cy='165' r='30' fill='%231f2937' stroke='%23ffffff' stroke-width='5'/><circle cx='110' cy='165' r='10' fill='%23ea580c'/><circle cx='330' cy='165' r='30' fill='%231f2937' stroke='%23ffffff' stroke-width='5'/><circle cx='330' cy='165' r='10' fill='%23ea580c'/></g></svg>" alt="Premium Rental Car Vector">
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         QUICK SEARCH / DYNAMIC REDIRECT
+         ========================================== -->
+    <div class="quick-search-section">
+        <div class="quick-search-container reveal slide-up">
+            <div class="quick-search-tabs">
+                <div class="search-tab active">Quick Booking Finder</div>
+            </div>
+            
+            <form class="quick-search-form" onsubmit="handleHomeSearchSubmit(event)">
+                <div class="search-field">
+                    <label for="home-search-brand">Brand</label>
+                    <div class="search-input-wrapper">
+                        <i class="fas fa-tags"></i>
+                        <select id="home-search-brand">
+                            <option value="">Any Brand</option>
+                            <option value="Tesla">Tesla</option>
+                            <option value="Ford">Ford</option>
+                            <option value="Jeep">Jeep</option>
+                            <option value="BMW">BMW</option>
+                            <option value="Audi">Audi</option>
+                            <option value="Porsche">Porsche</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="search-field">
+                    <label for="home-search-type">Category</label>
+                    <div class="search-input-wrapper">
+                        <i class="fas fa-car"></i>
+                        <select id="home-search-type">
+                            <option value="">Any Category</option>
+                            <option value="SUV">SUV</option>
+                            <option value="Sedan">Sedan</option>
+                            <option value="Hatchback">Hatchback</option>
+                            <option value="Luxury">Luxury</option>
+                            <option value="Sports">Sports</option>
+                            <option value="Electric">Electric</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="search-field">
+                    <label for="home-search-price">Max Budget</label>
+                    <div class="search-input-wrapper">
+                        <i class="fas fa-dollar-sign"></i>
+                        <select id="home-search-price">
+                            <option value="">Any Price</option>
+                            <option value="75">Up to $75 / day</option>
+                            <option value="150">Up to $150 / day</option>
+                            <option value="250">Up to $250 / day</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-search-submit">
+                    <i class="fas fa-search"></i> Search Fleet
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         FEATURED CARS SECTION
+         ========================================== -->
+    <section class="section" id="featured">
+        <div class="section-header reveal fade-in">
+            <span class="section-badge">Selected Fleet</span>
+            <h2 class="section-title">Our Featured Vehicles</h2>
+            <p class="section-desc">Hand-picked premium models configured for exceptional efficiency, ultimate luxury, and high driving satisfaction.</p>
+        </div>
+
+        <div class="cars-grid" id="featured-cars-grid">
+            <!-- Loaded dynamically from script.js -->
+        </div>
+        
+        <div style="text-align: center; margin-top: 3.5rem;" class="reveal slide-up">
+            <a href="pages/cars.html" class="btn-nav btn-outline" style="padding: 0.8rem 2.5rem;">Explore Full Fleet <i class="fas fa-arrow-right" style="margin-left: 0.5rem"></i></a>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         WHY CHOOSE US
+         ========================================== -->
+    <section class="section" style="background-color: var(--bg-tertiary);" id="why-us">
+        <div class="section-header reveal fade-in">
+            <span class="section-badge">Core Advantages</span>
+            <h2 class="section-title">Why Rent With Us</h2>
+            <p class="section-desc">We deliver the ultimate rental experience combining flexible terms, premier support, and zero stress.</p>
+        </div>
+
+        <div class="why-grid">
+            <div class="why-card reveal slide-up">
+                <div class="why-icon-box"><i class="fas fa-tags"></i></div>
+                <h3 class="why-title">Affordable Prices</h3>
+                <p class="why-desc">No hidden transaction fees. Best value pricing on luxury and everyday cars.</p>
+            </div>
+            
+            <div class="why-card reveal slide-up" style="transition-delay: 0.1s">
+                <div class="why-icon-box"><i class="fas fa-headset"></i></div>
+                <h3 class="why-title">24/7 Customer Support</h3>
+                <p class="why-desc">Our response team is standing by day and night to assist with any issue.</p>
+            </div>
+            
+            <div class="why-card reveal slide-up" style="transition-delay: 0.2s">
+                <div class="why-icon-box"><i class="fas fa-calendar-check"></i></div>
+                <h3 class="why-title">Easy Booking</h3>
+                <p class="why-desc">Reserve your luxury vehicle in under 60 seconds with instant confirmation.</p>
+            </div>
+            
+            <div class="why-card reveal slide-up" style="transition-delay: 0.3s">
+                <div class="why-icon-box"><i class="fas fa-gem"></i></div>
+                <h3 class="why-title">Premium Cars</h3>
+                <p class="why-desc">Every vehicle is fully detailed, sanitized, and safety-inspected before dispatch.</p>
+            </div>
+
+            <div class="why-card reveal slide-up">
+                <div class="why-icon-box"><i class="fas fa-map-marker-alt"></i></div>
+                <h3 class="why-title">GPS Enabled</h3>
+                <p class="why-desc">Never lose your path. Premium satellite navigation is pre-integrated into our fleet.</p>
+            </div>
+
+            <div class="why-card reveal slide-up" style="transition-delay: 0.1s">
+                <div class="why-icon-box"><i class="fas fa-shield-alt"></i></div>
+                <h3 class="why-title">Fully Insured</h3>
+                <p class="why-desc">Drive confidently with customizable comprehensive collision damage waivers.</p>
+            </div>
+
+            <div class="why-card reveal slide-up" style="transition-delay: 0.2s">
+                <div class="why-icon-box"><i class="fas fa-truck-pickup"></i></div>
+                <h3 class="why-title">Roadside Assistance</h3>
+                <p class="why-desc">Flat tire or empty fuel? We provide immediate help wherever you are.</p>
+            </div>
+
+            <div class="why-card reveal slide-up" style="transition-delay: 0.3s">
+                <div class="why-icon-box"><i class="fas fa-ban"></i></div>
+                <h3 class="why-title">Free Cancellation</h3>
+                <p class="why-desc">Flexible plans. Cancel up to 24 hours prior without handling fees.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SERVICES SECTION
+         ========================================== -->
+    <section class="section" id="services">
+        <div class="section-header reveal fade-in">
+            <span class="section-badge">Our Services</span>
+            <h2 class="section-title">Premium Rental Solutions</h2>
+            <p class="section-desc">Tailored mobility services built around corporate logistics, holiday travel, and luxury requirements.</p>
+        </div>
+
+        <div class="why-grid">
+            <div class="why-card reveal slide-up">
+                <div class="why-icon-box" style="background-color: rgba(79, 70, 229, 0.1)"><i class="fas fa-briefcase"></i></div>
+                <h3 class="why-title">Corporate Rentals</h3>
+                <p class="why-desc">Bespoke premium models configuration and flexible monthly pricing structures for enterprise requirements.</p>
+            </div>
+
+            <div class="why-card reveal slide-up" style="transition-delay: 0.1s">
+                <div class="why-icon-box" style="background-color: rgba(79, 70, 229, 0.1)"><i class="fas fa-plane-arrival"></i></div>
+                <h3 class="why-title">Airport Transfers</h3>
+                <p class="why-desc">Seamless arrivals. We schedule drop-offs directly to airport gates with real-time flight tracking.</p>
+            </div>
+
+            <div class="why-card reveal slide-up" style="transition-delay: 0.2s">
+                <div class="why-icon-box" style="background-color: rgba(79, 70, 229, 0.1)"><i class="fas fa-user-tie"></i></div>
+                <h3 class="why-title">Chauffeur Service</h3>
+                <p class="why-desc">Sit back, relax, and let our highly-vetted professional drivers navigate the city traffic safely.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         CUSTOMER REVIEWS
+         ========================================== -->
+    <section class="section" style="background-color: var(--bg-tertiary);" id="testimonials">
+        <div class="section-header reveal fade-in">
+            <span class="section-badge">Client Reviews</span>
+            <h2 class="section-title">What Our Customers Say</h2>
+            <p class="section-desc">Read reviews from business executives, families, and car enthusiasts who rent with us regularly.</p>
+        </div>
+
+        <div class="reviews-container reveal zoom-in">
+            <div class="reviews-slider">
+                <!-- Slide 1 -->
+                <div class="review-slide">
+                    <div class="review-card">
+                        <i class="fas fa-quote-left review-quote-icon"></i>
+                        <p class="review-text">"Renting the Tesla Model S Plaid from RentVeloce was absolute perfection. The car was spotless, fully charged, and the customer experience was incredibly smooth. Five stars!"</p>
+                        <div class="review-user-info">
+                            <div class="review-user-avatar">
+                                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='70' height='70'><rect width='70' height='70' fill='%234f46e5'/><text x='50%25' y='55%25' font-size='24' font-family='sans-serif' fill='%23ffffff' text-anchor='middle'>SH</text></svg>" alt="Sarah Jenkins">
+                            </div>
+                            <span class="review-user-name">Sarah Jenkins</span>
+                            <div class="review-user-rating">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                            <span class="review-date">Rental Date: June 14, 2026</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="review-slide">
+                    <div class="review-card">
+                        <i class="fas fa-quote-left review-quote-icon"></i>
+                        <p class="review-text">"The price breakdown calculator is outstandingly transparent. No surprise taxes or hidden cleaning fees. Highly recommend the Porsche 911 for weekend trips!"</p>
+                        <div class="review-user-info">
+                            <div class="review-user-avatar">
+                                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='70' height='70'><rect width='70' height='70' fill='%23ea580c'/><text x='50%25' y='55%25' font-size='24' font-family='sans-serif' fill='%23ffffff' text-anchor='middle'>MH</text></svg>" alt="Marcus Hughes">
+                            </div>
+                            <span class="review-user-name">Marcus Hughes</span>
+                            <div class="review-user-rating">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                            <span class="review-date">Rental Date: May 28, 2026</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="review-slide">
+                    <div class="review-card">
+                        <i class="fas fa-quote-left review-quote-icon"></i>
+                        <p class="review-text">"Super easy airport pickup transition. The vehicle details, mileage limit, and return directions were sent directly to my mobile. Premium service indeed."</p>
+                        <div class="review-user-info">
+                            <div class="review-user-avatar">
+                                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='70' height='70'><rect width='70' height='70' fill='%2310b981'/><text x='50%25' y='55%25' font-size='24' font-family='sans-serif' fill='%23ffffff' text-anchor='middle'>DL</text></svg>" alt="Elena Rostova">
+                            </div>
+                            <span class="review-user-name">Elena Rostova</span>
+                            <div class="review-user-rating">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                            </div>
+                            <span class="review-date">Rental Date: April 10, 2026</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide Navigation Buttons -->
+            <div class="reviews-nav">
+                <button class="btn-review-nav" onclick="moveReviewSlide(-1)" aria-label="Previous testimonial"><i class="fas fa-chevron-left"></i></button>
+                <button class="btn-review-nav" onclick="moveReviewSlide(1)" aria-label="Next testimonial"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         BRANCH LOCATIONS
+         ========================================== -->
+    <section class="section" id="locations">
+        <div class="section-header reveal fade-in">
+            <span class="section-badge">Find Us</span>
+            <h2 class="section-title">Our Branch Locations</h2>
+            <p class="section-desc">Conveniently situated across major airport terminals and city business districts.</p>
+        </div>
+
+        <div class="branches-grid">
+            <!-- Branch 1 -->
+            <div class="branch-card reveal slide-up">
+                <div class="branch-map-wrapper">
+                    <!-- Premium Styled Mock Map Frame -->
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3151.835434509374!2d144.9537353153403!3d-37.81627977975171!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ad65d4c2b34f5d9%3A0x5045675218ce6e0!2sMelbourne%20VIC%2C%20Australia!5e0!3m2!1sen!2sus!4v1620959453912!5m2!1sen!2sus" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+                <div class="branch-info">
+                    <h3 class="branch-city">Downtown HQ</h3>
+                    <ul class="branch-details-list">
+                        <li><i class="fas fa-map-marker-alt"></i> 100 Collins St, Melbourne VIC 3000</li>
+                        <li><i class="fas fa-phone-alt"></i> +61 3 9555 0199</li>
+                        <li><i class="fas fa-clock"></i> Mon - Sun: 08:00 AM - 10:00 PM</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Branch 2 -->
+            <div class="branch-card reveal slide-up" style="transition-delay: 0.15s">
+                <div class="branch-map-wrapper">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3305.738827725952!2d-118.24368498478496!3d34.05223418060527!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80c2c648fa1d480d%3A0x517b2139d84c6e93!2sLos%20Angeles%20Downtown%2C%20CA%2C%20USA!5e0!3m2!1sen!2sus!4v1620959543180!5m2!1sen!2sus" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+                <div class="branch-info">
+                    <h3 class="branch-city">Los Angeles Metro</h3>
+                    <ul class="branch-details-list">
+                        <li><i class="fas fa-map-marker-alt"></i> 555 Hope St, Los Angeles, CA 90071</li>
+                        <li><i class="fas fa-phone-alt"></i> +1 213 555 0148</li>
+                        <li><i class="fas fa-clock"></i> 24 Hours Open</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Branch 3 -->
+            <div class="branch-card reveal slide-up" style="transition-delay: 0.3s">
+                <div class="branch-map-wrapper">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2482.896659021577!2d-0.125740084229729!3d51.5103572796359!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x487604c38c8c6f71%3A0x44ed7ff7109ff6c!2sTrafalgar%20Square%2C%20London%20WC2N%205DN%2C%20UK!5e0!3m2!1sen!2sus!4v1620959604128!5m2!1sen!2sus" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+                <div class="branch-info">
+                    <h3 class="branch-city">London Terminal</h3>
+                    <ul class="branch-details-list">
+                        <li><i class="fas fa-map-marker-alt"></i> Trafalgar Square, London WC2N 5DN</li>
+                        <li><i class="fas fa-phone-alt"></i> +44 20 7946 0958</li>
+                        <li><i class="fas fa-clock"></i> Mon - Sat: 06:00 AM - Midnight</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         FOOTER
+         ========================================== -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col footer-about">
+                <a href="index.html" class="logo" style="margin-bottom: 1.5rem">
+                    <i class="fas fa-bolt logo-icon"></i> RentVeloce
+                </a>
+                <p>Delivering premium performance car rentals with full transparency, robust safety features, and a seamless digital booking process.</p>
+                <div class="contact-social-links">
+                    <a href="#" class="social-icon-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon-btn" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-icon-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="pages/cars.html">Browse Fleet</a></li>
+                    <li><a href="pages/offers.html">Special Offers</a></li>
+                    <li><a href="pages/about.html">About Company</a></li>
+                    <li><a href="pages/contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Services</h3>
+                <ul class="footer-links">
+                    <li><a href="#services">Corporate Account</a></li>
+                    <li><a href="#services">Airport Transfers</a></li>
+                    <li><a href="#services">Luxury Chauffeur</a></li>
+                    <li><a href="pages/faq.html">FAQ Support</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Contact HQ</h3>
+                <ul class="footer-contact-list">
+                    <li><i class="fas fa-map-marker-alt"></i> 100 Collins St, Melbourne VIC 3000</li>
+                    <li><i class="fas fa-phone-alt"></i> +61 3 9555 0199</li>
+                    <li><i class="fas fa-envelope"></i> booking@rentveloce.com</li>
+                    <li><i class="fas fa-clock"></i> Hours: 8:00 AM - 10:00 PM</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 RentVeloce Rental Car Inc. All Rights Reserved.</p>
+            <p>Developed with premium styling & precision execution.</p>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         BACK TO TOP BUTTON
+         ========================================== -->
+    <button id="back-to-top" aria-label="Scroll back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- ==========================================
+         CAR DETAILS MODAL OVERLAY
+         ========================================== -->
+    <div class="modal-overlay" id="details-modal">
+        <div class="modal-content-wrapper">
+            <span class="modal-close-btn" onclick="closeDetailsModal()">&times;</span>
+            <div class="modal-body" id="details-modal-content">
+                <!-- Loaded Dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         IMAGE GALLERY FULL SCREEN OVERLAY
+         ========================================== -->
+    <div id="fullscreen-preview">
+        <span class="fullscreen-close" onclick="closeFullscreenPreview()">&times;</span>
+        <img id="fullscreen-img" src="" alt="Zoom preview">
+    </div>
+
+    <!-- JavaScript Execution -->
+    <script src="script.js"></script>
+    <script>
+        // Trigger initial functions
+        document.addEventListener('DOMContentLoaded', () => {
+            initFeaturedCars();
+            checkHomeSearchRedirects();
+        });
+    </script>
+</body>
+</html>

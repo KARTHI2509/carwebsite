@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Rental Car | RentVeloce</title>
+    <meta name="description" content="Securely book your rental car online. Live cost breakdowns including taxes, insurance, and dynamic discount offers. Fast checkout.">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+    <!-- ==========================================
+         LOADING SCREEN
+         ========================================== -->
+    <div id="loader-wrapper">
+        <div class="loader">
+            <div class="loader-circle"></div>
+            <div class="loader-circle"></div>
+            <div class="loader-circle"></div>
+            <i class="fas fa-car-side loader-car-icon"></i>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         NAVIGATION BAR
+         ========================================== -->
+    <header>
+        <div class="nav-container">
+            <a href="../index.html" class="logo" id="header-logo">
+                <i class="fas fa-bolt logo-icon"></i> RentVeloce
+            </a>
+            
+            <nav class="nav-menu" id="navigation-menu">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="cars.html" class="nav-link">Cars</a>
+                <a href="../index.html#services" class="nav-link">Services</a>
+                <a href="offers.html" class="nav-link">Offers</a>
+                <a href="../index.html#testimonials" class="nav-link">Testimonials</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="faq.html" class="nav-link">FAQ</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <!-- Theme Toggle -->
+                <button class="theme-toggle" aria-label="Toggle dark/light theme" id="theme-switch-btn">
+                    <i class="fas fa-moon"></i>
+                    <i class="fas fa-sun"></i>
+                </button>
+                <a href="booking.html" class="btn-nav btn-primary active">Book Now</a>
+                
+                <!-- Mobile Hamburger Menu Button -->
+                <div class="hamburger" aria-label="Open mobile menu" id="mobile-menu-btn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         HERO SPLASH / HEADER
+         ========================================== -->
+    <section class="hero" style="min-height: auto; padding: 10rem 2rem 4rem; background: linear-gradient(135deg, var(--bg-tertiary) 0%, var(--bg-primary) 100%)">
+        <div class="section-header reveal fade-in" style="margin-bottom: 0;">
+            <span class="section-badge">Booking Desk</span>
+            <h1 style="font-size: 2.8rem; margin-bottom: 0.5rem">Reserve Your Vehicle</h1>
+            <p>Fill out the customer information sheet below to calculate total rental invoice costs and secure your car keys.</p>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         MAIN BOOKING CONTENT & CALCULATOR
+         ========================================== -->
+    <section class="section" style="padding-top: 2rem;">
+        <div class="booking-layout">
+            
+            <!-- BOOKING FORM WRAPPER -->
+            <div class="booking-form-wrapper reveal slide-up">
+                <h2 style="margin-bottom: 1.5rem;"><i class="fas fa-clipboard-list" style="color:var(--primary); margin-right:0.5rem"></i> Customer & Rental Data</h2>
+                
+                <form id="rental-booking-form" onsubmit="handleBookingSubmit(event)">
+                    <div class="booking-form-grid">
+                        
+                        <!-- Customer Name -->
+                        <div class="form-group">
+                            <label for="cust-name">Full Name *</label>
+                            <input type="text" id="cust-name" placeholder="John Doe">
+                            <span class="form-error" id="err-cust-name"></span>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="form-group">
+                            <label for="cust-email">Email Address *</label>
+                            <input type="email" id="cust-email" placeholder="johndoe@example.com">
+                            <span class="form-error" id="err-cust-email"></span>
+                        </div>
+
+                        <!-- Phone -->
+                        <div class="form-group">
+                            <label for="cust-phone">Phone Number *</label>
+                            <input type="tel" id="cust-phone" placeholder="+1 (555) 000-0000">
+                            <span class="form-error" id="err-cust-phone"></span>
+                        </div>
+
+                        <!-- Car Select -->
+                        <div class="form-group">
+                            <label for="booking-car-select">Select Car *</label>
+                            <select id="booking-car-select">
+                                <!-- Loaded dynamically from script.js -->
+                            </select>
+                            <span class="form-error" id="err-booking-car-select"></span>
+                        </div>
+
+                        <!-- Pickup Location -->
+                        <div class="form-group">
+                            <label for="pickup-loc">Pickup Location *</label>
+                            <select id="pickup-loc">
+                                <option value="">-- Choose Branch --</option>
+                                <option value="Downtown HQ">Downtown HQ (Melbourne)</option>
+                                <option value="Los Angeles Metro">Los Angeles Metro</option>
+                                <option value="London Terminal">London Terminal</option>
+                            </select>
+                            <span class="form-error" id="err-pickup-loc"></span>
+                        </div>
+
+                        <!-- Time slot placeholder -->
+                        <div class="form-group">
+                            <label for="pickup-time">Pickup Time *</label>
+                            <input type="time" id="pickup-time" value="10:00">
+                            <span class="form-error" id="err-pickup-time"></span>
+                        </div>
+
+                        <!-- Pickup Date -->
+                        <div class="form-group">
+                            <label for="pickup-date">Pickup Date *</label>
+                            <input type="date" id="pickup-date">
+                            <span class="form-error" id="err-pickup-date"></span>
+                        </div>
+
+                        <!-- Return Time slot -->
+                        <div class="form-group">
+                            <label for="return-time">Return Time *</label>
+                            <input type="time" id="return-time" value="10:00">
+                            <span class="form-error" id="err-return-time"></span>
+                        </div>
+
+                        <!-- Return Date -->
+                        <div class="form-group">
+                            <label for="return-date">Return Date *</label>
+                            <input type="date" id="return-date">
+                            <span class="form-error" id="err-return-date"></span>
+                        </div>
+
+                        <!-- Insurance Add-on -->
+                        <div class="form-group full-width" style="margin-top: 0.5rem;">
+                            <label class="control">
+                                <input type="checkbox" id="insurance-check">
+                                <span class="control-indicator"></span>
+                                Add Premium Collision Damage Waiver Coverage (+$15.00/day)
+                            </label>
+                        </div>
+
+                        <!-- Additional requests -->
+                        <div class="form-group full-width">
+                            <label for="booking-notes">Additional Requests / Flight Number</label>
+                            <textarea id="booking-notes" rows="4" placeholder="e.g. child seats, GPS preference, flight delays notifications..."></textarea>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="btn-book-submit" style="margin-top: 2rem;">
+                        <i class="fas fa-check-double"></i> Confirm Booking Ticket
+                    </button>
+                </form>
+            </div>
+
+            <!-- LIVE CALCULATOR SIDE PANEL -->
+            <div class="booking-calculator-panel reveal zoom-in">
+                <h3 class="calculator-title"><i class="fas fa-calculator" style="color:var(--primary); margin-right:0.5rem"></i> Price Summary</h3>
+                
+                <!-- Shown when calculator lacks dates/car selection -->
+                <div id="calc-intro-text" style="text-align: center; padding: 4rem 1rem; color:var(--text-muted)">
+                    <i class="fas fa-receipt" style="font-size: 2.5rem; margin-bottom: 1rem;"></i>
+                    <p>Select a vehicle and fill out the pickup & return dates to calculate the final price breakdown instantly.</p>
+                </div>
+
+                <!-- Calculator breakdown panels -->
+                <div id="calc-summary-panel" style="display: none;">
+                    <div class="calc-car-details">
+                        <div class="calc-car-img">
+                            <img id="calc-img" src="" alt="Car">
+                        </div>
+                        <div class="calc-car-info">
+                            <h4 id="calc-brand-model">Tesla Model S</h4>
+                            <p><span id="calc-category">Electric</span> | <strong id="calc-rate">$150/day</strong></p>
+                        </div>
+                    </div>
+
+                    <div class="calc-breakdown">
+                        <div class="calc-row">
+                            <span>Rental Duration</span>
+                            <span id="calc-val-days">0 Days</span>
+                        </div>
+                        
+                        <div class="calc-row">
+                            <span>Base Rate cost</span>
+                            <span id="calc-val-base">$0.00</span>
+                        </div>
+
+                        <div class="calc-row">
+                            <span>Collision Insurance</span>
+                            <span id="calc-val-insurance">$0.00</span>
+                        </div>
+
+                        <div class="calc-row">
+                            <span>Sales Tax (8%)</span>
+                            <span id="calc-val-taxes">$0.00</span>
+                        </div>
+
+                        <!-- Long Term / Weekend Discounts row -->
+                        <div class="calc-row discount" id="calc-row-discount" style="display: none;">
+                            <span id="calc-offer-badge">Discount Applied</span>
+                            <span id="calc-val-discount">-$0.00</span>
+                        </div>
+
+                        <div class="calc-row total">
+                            <span>Estimated Total</span>
+                            <span id="calc-val-total">$0.00</span>
+                        </div>
+                    </div>
+
+                    <div style="font-size: 0.8rem; color: var(--text-muted); display:flex; gap:0.5rem; align-items:flex-start;">
+                        <i class="fas fa-info-circle" style="color:var(--primary); margin-top:0.2rem"></i>
+                        <p>Weekly rentals include a 15% discount automatically! Weekend rentals (>2 days) receive a 10% discount.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==========================================
+         CONFIRMATION POPUP MODAL
+         ========================================== -->
+    <div class="modal-overlay" id="booking-confirm-modal">
+        <div class="modal-content-wrapper" style="max-width: 500px;">
+            <span class="modal-close-btn" onclick="closeConfirmModal()">&times;</span>
+            <div class="modal-body" id="confirm-summary-panel" style="padding: 2.5rem 2rem;">
+                <!-- Loaded dynamically on confirmation success -->
+            </div>
+            <div style="padding: 0 2rem 2.5rem; text-align: center;">
+                <button class="btn-nav btn-primary" onclick="closeConfirmModal()" style="padding: 0.75rem 2rem; width: 100%;">Return To Booking</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         FOOTER
+         ========================================== -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col footer-about">
+                <a href="../index.html" class="logo" style="margin-bottom: 1.5rem">
+                    <i class="fas fa-bolt logo-icon"></i> RentVeloce
+                </a>
+                <p>Delivering premium performance car rentals with full transparency, robust safety features, and a seamless digital booking process.</p>
+                <div class="contact-social-links">
+                    <a href="#" class="social-icon-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon-btn" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-icon-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="cars.html">Browse Fleet</a></li>
+                    <li><a href="offers.html">Special Offers</a></li>
+                    <li><a href="about.html">About Company</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Services</h3>
+                <ul class="footer-links">
+                    <li><a href="../index.html#services">Corporate Account</a></li>
+                    <li><a href="../index.html#services">Airport Transfers</a></li>
+                    <li><a href="../index.html#services">Luxury Chauffeur</a></li>
+                    <li><a href="faq.html">FAQ Support</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Contact HQ</h3>
+                <ul class="footer-contact-list">
+                    <li><i class="fas fa-map-marker-alt"></i> 100 Collins St, Melbourne VIC 3000</li>
+                    <li><i class="fas fa-phone-alt"></i> +61 3 9555 0199</li>
+                    <li><i class="fas fa-envelope"></i> booking@rentveloce.com</li>
+                    <li><i class="fas fa-clock"></i> Hours: 8:00 AM - 10:00 PM</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 RentVeloce Rental Car Inc. All Rights Reserved.</p>
+            <p>Developed with premium styling & precision execution.</p>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         BACK TO TOP BUTTON
+         ========================================== -->
+    <button id="back-to-top" aria-label="Scroll back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript Execution -->
+    <script src="../script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initBookingForm();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frequently Asked Questions | RentVeloce</title>
+    <meta name="description" content="Find answers to rental procedures, insurance options, required driving documents, cancellation guidelines, and credit card payments.">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+    <!-- ==========================================
+         LOADING SCREEN
+         ========================================== -->
+    <div id="loader-wrapper">
+        <div class="loader">
+            <div class="loader-circle"></div>
+            <div class="loader-circle"></div>
+            <div class="loader-circle"></div>
+            <i class="fas fa-car-side loader-car-icon"></i>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         NAVIGATION BAR
+         ========================================== -->
+    <header>
+        <div class="nav-container">
+            <a href="../index.html" class="logo" id="header-logo">
+                <i class="fas fa-bolt logo-icon"></i> RentVeloce
+            </a>
+            
+            <nav class="nav-menu" id="navigation-menu">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="cars.html" class="nav-link">Cars</a>
+                <a href="../index.html#services" class="nav-link">Services</a>
+                <a href="offers.html" class="nav-link">Offers</a>
+                <a href="../index.html#testimonials" class="nav-link">Testimonials</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="faq.html" class="nav-link active">FAQ</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <!-- Theme Toggle -->
+                <button class="theme-toggle" aria-label="Toggle dark/light theme" id="theme-switch-btn">
+                    <i class="fas fa-moon"></i>
+                    <i class="fas fa-sun"></i>
+                </button>
+                <a href="booking.html" class="btn-nav btn-primary">Book Now</a>
+                
+                <!-- Mobile Hamburger Menu Button -->
+                <div class="hamburger" aria-label="Open mobile menu" id="mobile-menu-btn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         HERO SPLASH / HEADER
+         ========================================== -->
+    <section class="hero" style="min-height: auto; padding: 10rem 2rem 4rem; background: linear-gradient(135deg, var(--bg-tertiary) 0%, var(--bg-primary) 100%)">
+        <div class="section-header reveal fade-in" style="margin-bottom: 0;">
+            <span class="section-badge">Help Center</span>
+            <h1 style="font-size: 2.8rem; margin-bottom: 0.5rem">Frequently Asked Questions</h1>
+            <p>Read detailed explanations about rental licenses, insurance policies, fuel charges, and reservation edits.</p>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         FAQ ACCORDION LAYOUT
+         ========================================== -->
+    <section class="section" style="padding-top: 2rem;">
+        <div class="faq-container reveal slide-up">
+            
+            <!-- FAQ 1 -->
+            <div class="faq-item active">
+                <button class="faq-question-btn">
+                    <span>How do I rent a car?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>Simply navigate to our Cars page, select your preferred model, click "Book Now" or fill out the booking form directly with pickup/return locations and times. After confirming, you will receive a digital checkout invoice summary. Present this ticket at the selected check-in branch to retrieve your keys.</p>
+                </div>
+            </div>
+
+            <!-- FAQ 2 -->
+            <div class="faq-item">
+                <button class="faq-question-btn">
+                    <span>What documents are required at check-in?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>You must present a valid, unexpired driver's license from your country of residence (minimum 1 year holding experience) alongside a major credit card matching your reservation name. International tourists may require an International Driving Permit (IDP) alongside their native license.</p>
+                </div>
+            </div>
+
+            <!-- FAQ 3 -->
+            <div class="faq-item">
+                <button class="faq-question-btn">
+                    <span>Can I cancel or modify my booking?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>Yes, absolutely! We offer free cancellations up to 24 hours prior to your scheduled pickup time. Cancellations inside the 24-hour window may incur a standard one-day rental fee charge. Modifying dates can be done easily via email or phone support.</p>
+                </div>
+            </div>
+
+            <!-- FAQ 4 -->
+            <div class="faq-item">
+                <button class="faq-question-btn">
+                    <span>Is fuel included in the rental price?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>Fuel is not included. We operate under a "Full-to-Full" policy: the vehicle is dispatched with a full tank of fuel (or full battery charge for Electric vehicles) and should be returned fully refueled. Returning the vehicle underfilled will result in refueling charges applied to your card.</p>
+                </div>
+            </div>
+
+            <!-- FAQ 5 -->
+            <div class="faq-item">
+                <button class="faq-question-btn">
+                    <span>What payment methods are accepted?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>We accept all major credit cards including Visa, Mastercard, American Express, and Discover. Debit cards can be used for final invoice settlements but are subject to a security hold check during vehicle check-out. We do not accept cash payments or personal checks.</p>
+                </div>
+            </div>
+
+            <!-- FAQ 6 -->
+            <div class="faq-item">
+                <button class="faq-question-btn">
+                    <span>Is there a security deposit required?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>Yes, a standard pre-authorization security hold (ranging from $200 to $500 depending on vehicle category) is placed on your credit card at vehicle pickup. This hold is fully released upon safe return of the vehicle with zero damages or traffic violations.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==========================================
+         FOOTER
+         ========================================== -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col footer-about">
+                <a href="../index.html" class="logo" style="margin-bottom: 1.5rem">
+                    <i class="fas fa-bolt logo-icon"></i> RentVeloce
+                </a>
+                <p>Delivering premium performance car rentals with full transparency, robust safety features, and a seamless digital booking process.</p>
+                <div class="contact-social-links">
+                    <a href="#" class="social-icon-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon-btn" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-icon-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="cars.html">Browse Fleet</a></li>
+                    <li><a href="offers.html">Special Offers</a></li>
+                    <li><a href="about.html">About Company</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Services</h3>
+                <ul class="footer-links">
+                    <li><a href="../index.html#services">Corporate Account</a></li>
+                    <li><a href="../index.html#services">Airport Transfers</a></li>
+                    <li><a href="../index.html#services">Luxury Chauffeur</a></li>
+                    <li><a href="faq.html">FAQ Support</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Contact HQ</h3>
+                <ul class="footer-contact-list">
+                    <li><i class="fas fa-map-marker-alt"></i> 100 Collins St, Melbourne VIC 3000</li>
+                    <li><i class="fas fa-phone-alt"></i> +61 3 9555 0199</li>
+                    <li><i class="fas fa-envelope"></i> booking@rentveloce.com</li>
+                    <li><i class="fas fa-clock"></i> Hours: 8:00 AM - 10:00 PM</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 RentVeloce Rental Car Inc. All Rights Reserved.</p>
+            <p>Developed with premium styling & precision execution.</p>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         BACK TO TOP BUTTON
+         ========================================== -->
+    <button id="back-to-top" aria-label="Scroll back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript Execution -->
+    <script src="../script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initFAQAccordions();
+        });
+    </script>
+</body>
+</html>

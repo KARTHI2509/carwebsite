@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special Offers & Discounts | RentVeloce</title>
+    <meta name="description" content="View weekend discounts, holiday promotions, student deals, and corporate account rental offers. Copy promo codes directly to your booking details.">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+    <!-- ==========================================
+         LOADING SCREEN
+         ========================================== -->
+    <div id="loader-wrapper">
+        <div class="loader">
+            <div class="loader-circle"></div>
+            <div class="loader-circle"></div>
+            <div class="loader-circle"></div>
+            <i class="fas fa-car-side loader-car-icon"></i>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         NAVIGATION BAR
+         ========================================== -->
+    <header>
+        <div class="nav-container">
+            <a href="../index.html" class="logo" id="header-logo">
+                <i class="fas fa-bolt logo-icon"></i> RentVeloce
+            </a>
+            
+            <nav class="nav-menu" id="navigation-menu">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="cars.html" class="nav-link">Cars</a>
+                <a href="../index.html#services" class="nav-link">Services</a>
+                <a href="offers.html" class="nav-link active">Offers</a>
+                <a href="../index.html#testimonials" class="nav-link">Testimonials</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="faq.html" class="nav-link">FAQ</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <!-- Theme Toggle -->
+                <button class="theme-toggle" aria-label="Toggle dark/light theme" id="theme-switch-btn">
+                    <i class="fas fa-moon"></i>
+                    <i class="fas fa-sun"></i>
+                </button>
+                <a href="booking.html" class="btn-nav btn-primary">Book Now</a>
+                
+                <!-- Mobile Hamburger Menu Button -->
+                <div class="hamburger" aria-label="Open mobile menu" id="mobile-menu-btn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         HERO BANNER
+         ========================================== -->
+    <section class="hero" style="min-height: auto; padding: 10rem 2rem 4rem; background: linear-gradient(135deg, var(--bg-tertiary) 0%, var(--bg-primary) 100%)">
+        <div class="section-header reveal fade-in" style="margin-bottom: 0;">
+            <span class="section-badge">Exclusive Savings</span>
+            <h1 style="font-size: 2.8rem; margin-bottom: 0.5rem">Special Rental Promotions</h1>
+            <p>Grab exclusive promo codes, apply discounts to your trip invoice, and enjoy luxury rentals for less.</p>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         OFFERS CARDS GRID
+         ========================================== -->
+    <section class="section" style="padding-top: 2rem;">
+        <div class="offers-grid">
+            
+            <!-- Offer 1 -->
+            <div class="offer-card reveal slide-up">
+                <div class="offer-banner-section">
+                    <span class="offer-badge">Weekends</span>
+                    <div class="offer-discount-val">10% OFF</div>
+                </div>
+                <div class="offer-content">
+                    <h3 class="offer-title">Weekend Escapes Discount</h3>
+                    <p class="offer-desc">Rent any sports car or luxury sedan for at least 2 days over the weekend (Friday-Sunday) and get 10% off base rate.</p>
+                    <div class="offer-code-bar">
+                        <span class="offer-code-text">WEEKEND10</span>
+                        <button class="btn-copy-code" onclick="copyPromoCode('WEEKEND10', this)">COPY CODE</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Offer 2 -->
+            <div class="offer-card reveal slide-up" style="transition-delay: 0.1s">
+                <div class="offer-banner-section" style="background: linear-gradient(135deg, #7c3aed 0%, #ea580c 100%)">
+                    <span class="offer-badge">Seasonal</span>
+                    <div class="offer-discount-val">15% OFF</div>
+                </div>
+                <div class="offer-content">
+                    <h3 class="offer-title">Festival & Seasonal Promotion</h3>
+                    <p class="offer-desc">Plan your holiday early. Apply this promo code for rentals scheduled during global holiday seasons.</p>
+                    <div class="offer-code-bar">
+                        <span class="offer-code-text">HOLIDAY15</span>
+                        <button class="btn-copy-code" onclick="copyPromoCode('HOLIDAY15', this)">COPY CODE</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Offer 3 -->
+            <div class="offer-card reveal slide-up" style="transition-delay: 0.2s">
+                <div class="offer-banner-section" style="background: linear-gradient(135deg, #059669 0%, #10b981 100%)">
+                    <span class="offer-badge">Students</span>
+                    <div class="offer-discount-val">12% OFF</div>
+                </div>
+                <div class="offer-content">
+                    <h3 class="offer-title">Student Mobility Deal</h3>
+                    <p class="offer-desc">Are you a college student? Unlock 12% off hatchbacks and standard sedans. Valid student ID required at check-in.</p>
+                    <div class="offer-code-bar">
+                        <span class="offer-code-text">STUDENT12</span>
+                        <button class="btn-copy-code" onclick="copyPromoCode('STUDENT12', this)">COPY CODE</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Offer 4 -->
+            <div class="offer-card reveal slide-up">
+                <div class="offer-banner-section" style="background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%)">
+                    <span class="offer-badge">Corporate</span>
+                    <div class="offer-discount-val">20% OFF</div>
+                </div>
+                <div class="offer-content">
+                    <h3 class="offer-title">Corporate Executive Account</h3>
+                    <p class="offer-desc">Simplify logistics for your enterprise client visits. Use this code to save 20% on luxury sedans & executive SUVs.</p>
+                    <div class="offer-code-bar">
+                        <span class="offer-code-text">BIZTRAVEL</span>
+                        <button class="btn-copy-code" onclick="copyPromoCode('BIZTRAVEL', this)">COPY CODE</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Offer 5 -->
+            <div class="offer-card reveal slide-up" style="transition-delay: 0.1s">
+                <div class="offer-banner-section" style="background: linear-gradient(135deg, #b91c1c 0%, #ef4444 100%)">
+                    <span class="offer-badge">Long Term</span>
+                    <div class="offer-discount-val">20% OFF</div>
+                </div>
+                <div class="offer-content">
+                    <h3 class="offer-title">Long-Term Weekly Rental</h3>
+                    <p class="offer-desc">Rent any electric SUV or premium sedan for 7 days or more and receive a whopping 20% discount on base rates.</p>
+                    <div class="offer-code-bar">
+                        <span class="offer-code-text">LONGTRIP20</span>
+                        <button class="btn-copy-code" onclick="copyPromoCode('LONGTRIP20', this)">COPY CODE</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==========================================
+         FOOTER
+         ========================================== -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col footer-about">
+                <a href="../index.html" class="logo" style="margin-bottom: 1.5rem">
+                    <i class="fas fa-bolt logo-icon"></i> RentVeloce
+                </a>
+                <p>Delivering premium performance car rentals with full transparency, robust safety features, and a seamless digital booking process.</p>
+                <div class="contact-social-links">
+                    <a href="#" class="social-icon-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon-btn" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-icon-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="cars.html">Browse Fleet</a></li>
+                    <li><a href="offers.html">Special Offers</a></li>
+                    <li><a href="about.html">About Company</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Services</h3>
+                <ul class="footer-links">
+                    <li><a href="../index.html#services">Corporate Account</a></li>
+                    <li><a href="../index.html#services">Airport Transfers</a></li>
+                    <li><a href="../index.html#services">Luxury Chauffeur</a></li>
+                    <li><a href="faq.html">FAQ Support</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Contact HQ</h3>
+                <ul class="footer-contact-list">
+                    <li><i class="fas fa-map-marker-alt"></i> 100 Collins St, Melbourne VIC 3000</li>
+                    <li><i class="fas fa-phone-alt"></i> +61 3 9555 0199</li>
+                    <li><i class="fas fa-envelope"></i> booking@rentveloce.com</li>
+                    <li><i class="fas fa-clock"></i> Hours: 8:00 AM - 10:00 PM</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 RentVeloce Rental Car Inc. All Rights Reserved.</p>
+            <p>Developed with premium styling & precision execution.</p>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         BACK TO TOP BUTTON
+         ========================================== -->
+    <button id="back-to-top" aria-label="Scroll back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript Execution -->
+    <script src="../script.js"></script>
+</body>
+</html>
